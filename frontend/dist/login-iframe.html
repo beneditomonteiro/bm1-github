@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BM1 AI CodeCopilot - Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            animation: slideIn 0.5s ease-out;
+            position: relative;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #999;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            background: #f0f0f0;
+            color: #666;
+        }
+        
+        .login-tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            background: #f8f9fa;
+            padding: 4px;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            background: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            color: #666;
+        }
+        
+        .tab-btn.active {
+            background: white;
+            color: #333;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .logo h1 {
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        
+        .logo p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+        
+        .login-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .loading {
+            position: relative;
+            color: transparent;
+        }
+        
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            margin-left: -10px;
+            margin-top: -10px;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .message {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            text-align: center;
+            display: none;
+        }
+        
+        .message.error {
+            background-color: #fee;
+            color: #c33;
+            border: 1px solid #fcc;
+        }
+        
+        .message.success {
+            background-color: #efe;
+            color: #363;
+            border: 1px solid #cfc;
+        }
+        
+        .message.info {
+            background-color: #e3f2fd;
+            color: #1565c0;
+            border: 1px solid #bbdefb;
+        }
+        
+        .forgot-password {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .forgot-password button {
+            background: none;
+            border: none;
+            color: #667eea;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-decoration: underline;
+            transition: color 0.3s ease;
+        }
+        
+        .forgot-password button:hover {
+            color: #5a67d8;
+        }
+        
+        .demo-accounts {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .demo-accounts h4 {
+            color: #333;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+        }
+        
+        .demo-account {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem;
+            background: white;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .demo-account:hover {
+            background: #e9ecef;
+        }
+        
+        .demo-account:last-child {
+            margin-bottom: 0;
+        }
+        
+        .demo-info {
+            flex: 1;
+        }
+        
+        .demo-name {
+            font-weight: 500;
+            color: #333;
+            font-size: 0.85rem;
+        }
+        
+        .demo-type {
+            color: #666;
+            font-size: 0.75rem;
+        }
+        
+        .demo-badge {
+            background: #667eea;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .register-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e1e5e9;
+        }
+        
+        .register-link p {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        
+        .register-link button {
+            background: none;
+            border: 2px solid #22c55e;
+            color: #22c55e;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .register-link button:hover {
+            background: #22c55e;
+            color: white;
+        }
+
+        /* Integration Status */
+        .integration-status {
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .integration-status.show {
+            display: block;
+        }
+
+        .integration-step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .integration-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .integration-step .status-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .integration-step.pending .status-icon {
+            background: #cce7ff;
+            color: #004085;
+        }
+
+        .integration-step.success .status-icon {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .integration-step.error .status-icon {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .login-container {
+                padding: 1.5rem;
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <button class="close-btn" onclick="closeLogin()" title="Close">×</button>
+        
+        <!-- Tab Navigation -->
+        <div class="login-tabs">
+            <button class="tab-btn active" onclick="switchTab('login')">🔐 Login</button>
+            <button class="tab-btn" onclick="switchTab('demo')">🚀 Quick Demo</button>
+        </div>
+        
+        <div id="messageArea" class="message"></div>
+        
+        <!-- Login Tab -->
+        <div class="tab-content active" id="loginTab">
+            <div class="logo">
+                <h1>🔐 Welcome Back</h1>
+                <p>Sign in to your BM1 AI CodeCopilot account</p>
+            </div>
+            
+            <!-- Integration Status -->
+            <div class="integration-status" id="integrationStatus">
+                <div class="integration-step pending" id="step-verify">
+                    <div class="status-icon">⏳</div>
+                    <span>Verifying credentials...</span>
+                </div>
+                <div class="integration-step pending" id="step-librechat">
+                    <div class="status-icon">⏳</div>
+                    <span>Connecting to LibreChat...</span>
+                </div>
+                <div class="integration-step pending" id="step-session">
+                    <div class="status-icon">⏳</div>
+                    <span>Creating session...</span>
+                </div>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email address" autocomplete="email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password" autocomplete="current-password">
+                </div>
+                
+                <button type="submit" class="login-btn" id="loginBtn">🚀 Sign In</button>
+            </form>
+            
+            <!-- Forgot Password Link -->
+            <div class="forgot-password">
+                <button type="button" onclick="openPasswordRecovery()">🔑 Forgot your password?</button>
+            </div>
+        </div>
+        
+        <!-- Demo Tab -->
+        <div class="tab-content" id="demoTab">
+            <div class="logo">
+                <h1>🚀 Quick Demo</h1>
+                <p>Try BM1 AI CodeCopilot with demo accounts</p>
+            </div>
+            
+            <div class="demo-accounts">
+                <h4>👤 Available Demo Accounts:</h4>
+                
+                <div class="demo-account" onclick="loginDemo('beginner')">
+                    <div class="demo-info">
+                        <div class="demo-name">Creative Beginner</div>
+                        <div class="demo-type">Basic tools • Learning focused</div>
+                    </div>
+                    <div class="demo-badge">Demo</div>
+                </div>
+                
+                <div class="demo-account" onclick="loginDemo('developer')">
+                    <div class="demo-info">
+                        <div class="demo-name">Professional Developer</div>
+                        <div class="demo-type">Full IDE • Business tools</div>
+                    </div>
+                    <div class="demo-badge">Demo</div>
+                </div>
+                
+                <div class="demo-account" onclick="loginDemo('expert')">
+                    <div class="demo-info">
+                        <div class="demo-name">Technical Expert</div>
+                        <div class="demo-type">All features • System access</div>
+                    </div>
+                    <div class="demo-badge">Demo</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 1rem;">
+                <p style="color: #666; font-size: 0.85rem;">
+                    ℹ️ Demo accounts provide limited access for evaluation purposes
+                </p>
+            </div>
+        </div>
+        
+        <div class="register-link">
+            <p>Don't have an account?</p>
+            <button onclick="openRegister()">✨ Create Account</button>
+        </div>
+    </div>
+
+    <!-- Include the authentication integration script -->
+    <script src="auth-integration.js"></script>
+
+    <script>
+        // Current active tab
+        let activeTab = 'login';
+
+        // Demo user configurations
+        const demoUsers = {
+            beginner: {
+                fullName: "Demo Beginner",
+                email: "demo.beginner@bm1.local",
+                userType: "beginner",
+                selectedComponents: ['librechat', 'vscode', 'terminal', 'cloudcmd'],
+                isDemo: true
+            },
+            developer: {
+                fullName: "Demo Developer", 
+                email: "demo.developer@bm1.local",
+                userType: "developer",
+                selectedComponents: ['librechat', 'vscode', 'odoo', 'cloudcmd', 'terminal'],
+                isDemo: true
+            },
+            expert: {
+                fullName: "Demo Expert",
+                email: "demo.expert@bm1.local", 
+                userType: "expert",
+                selectedComponents: ['librechat', 'vscode', 'odoo', 'cloudbeaver', 'cloudcmd', 'terminal', 'logs_monitor'],
+                isDemo: true
+            }
+        };
+
+        // Message handling
+        function showMessage(text, type = 'error') {
+            const messageArea = document.getElementById('messageArea');
+            messageArea.textContent = text;
+            messageArea.className = `message ${type}`;
+            messageArea.style.display = 'block';
+            
+            // Auto-hide success messages
+            if (type === 'success') {
+                setTimeout(() => {
+                    messageArea.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        function hideMessage() {
+            const messageArea = document.getElementById('messageArea');
+            messageArea.style.display = 'none';
+        }
+
+        // Tab switching
+        function switchTab(tab) {
+            hideMessage();
+            
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tab + 'Tab').classList.add('active');
+            
+            activeTab = tab;
+        }
+
+        // Real user login with LibreChat integration
+        async function loginUser(email, password) {
+            const loginBtn = document.getElementById('loginBtn');
+            loginBtn.classList.add('loading');
+            loginBtn.disabled = true;
+            
+            // Show integration status
+            document.getElementById('integrationStatus').classList.add('show');
+            
+            try {
+                // Step 1: Verify credentials
+                updateIntegrationStep('step-verify', 'pending', 'Verifying credentials...');
+                
+                // Step 2: Login with LibreChat integration
+                updateIntegrationStep('step-librechat', 'pending', 'Connecting to LibreChat...');
+                
+                const result = await window.bm1AuthIntegration.loginUser(email, password);
+                
+                if (result.success) {
+                    updateIntegrationStep('step-verify', 'success', 'Credentials verified ✓');
+                    updateIntegrationStep('step-librechat', 'success', 'LibreChat connected ✓');
+                    updateIntegrationStep('step-session', 'success', 'Session created ✓');
+                    
+                    showMessage('Login successful! Redirecting to dashboard...', 'success');
+                    
+                    // Notify parent window
+                    if (window.parent !== window) {
+                        window.parent.postMessage({
+                            type: 'login_success',
+                            userData: result.userData
+                        }, '*');
+                    }
+                    
+                    // Auto-close after success
+                    setTimeout(() => {
+                        closeLogin();
+                    }, 1500);
+                    
+                } else {
+                    throw new Error('Login failed');
+                }
+                
+            } catch (error) {
+                console.error('Login error:', error);
+                
+                // Update failed steps
+                updateIntegrationStep('step-verify', 'error', 'Credential verification failed ✗');
+                updateIntegrationStep('step-librechat', 'error', 'LibreChat connection failed ✗');
+                
+                // Show specific error message
+                let errorMessage = error.message;
+                if (errorMessage.includes('User not found')) {
+                    errorMessage = 'No account found with this email address. Please check your email or create a new account.';
+                } else if (errorMessage.includes('Invalid password')) {
+                    errorMessage = 'Incorrect password. Please try again or use password recovery.';
+                }
+                
+                showMessage(`Login failed: ${errorMessage}`);
+                
+            } finally {
+                loginBtn.classList.remove('loading');
+                loginBtn.disabled = false;
+                
+                // Hide integration status after a delay
+                setTimeout(() => {
+                    document.getElementById('integrationStatus').classList.remove('show');
+                }, 5000);
+            }
+        }
+
+        // Demo login (no LibreChat integration needed)
+        function loginDemo(userType) {
+            hideMessage();
+            
+            const demoUser = demoUsers[userType];
+            
+            // Store demo user data
+            localStorage.setItem('bm1_user_data', JSON.stringify(demoUser));
+            localStorage.setItem('bm1_user_authenticated', 'true');
+            localStorage.setItem('bm1_user_preferences', JSON.stringify({
+                visibleComponents: demoUser.selectedComponents,
+                userType: demoUser.userType
+            }));
+            
+            showMessage(`Logged in as ${demoUser.fullName} (Demo)`, 'success');
+            
+            // Notify parent window
+            if (window.parent !== window) {
+                window.parent.postMessage({
+                    type: 'login_success',
+                    userData: demoUser
+                }, '*');
+            }
+            
+            // Auto-close after success
+            setTimeout(() => {
+                closeLogin();
+            }, 1000);
+        }
+
+        // Update integration step status
+        function updateIntegrationStep(stepId, status, message) {
+            const step = document.getElementById(stepId);
+            if (!step) return;
+            
+            const statusIcon = step.querySelector('.status-icon');
+            const messageSpan = step.querySelector('span');
+            
+            // Remove all status classes
+            step.classList.remove('pending', 'success', 'error');
+            step.classList.add(status);
+            
+            // Update icon
+            if (status === 'success') {
+                statusIcon.textContent = '✓';
+            } else if (status === 'error') {
+                statusIcon.textContent = '✗';
+            } else {
+                statusIcon.textContent = '⏳';
+            }
+            
+            // Update message
+            messageSpan.textContent = message;
+        }
+
+        // Form submission
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideMessage();
+            
+            const formData = new FormData(e.target);
+            const email = formData.get('email').trim();
+            const password = formData.get('password');
+            
+            if (!email || !password) {
+                showMessage('Please enter both email and password');
+                return;
+            }
+            
+            if (!email.includes('@')) {
+                showMessage('Please enter a valid email address');
+                return;
+            }
+            
+            await loginUser(email, password);
+        });
+
+        // Navigation functions
+        function closeLogin() {
+            if (window.parent !== window) {
+                window.parent.postMessage({ type: 'close_login' }, '*');
+            }
+        }
+
+        function openRegister() {
+            if (window.parent !== window) {
+                window.parent.postMessage({ type: 'open_register' }, '*');
+            }
+        }
+
+        function openPasswordRecovery() {
+            if (window.parent !== window) {
+                window.parent.postMessage({ type: 'open_password_recovery' }, '*');
+            }
+        }
+
+        // Handle escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLogin();
+            }
+        });
+
+        // Auto-focus email field when login tab is active
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('email').focus();
+        });
+
+        // Check if user is already logged in
+        window.addEventListener('load', () => {
+            if (window.bm1AuthIntegration && window.bm1AuthIntegration.isAuthenticated()) {
+                const session = window.bm1AuthIntegration.getCurrentUser();
+                if (session) {
+                    showMessage(`Already logged in as ${session.fullName}`, 'info');
+                    setTimeout(() => {
+                        closeLogin();
+                    }, 2000);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
