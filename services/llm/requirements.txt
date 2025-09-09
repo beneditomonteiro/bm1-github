@@ -1,0 +1,26 @@
+# FILE: services/llm/requirements.txt
+# PURPOSE: BM1 AI CodeCopilot LLM Service Dependencies - RAG Service Compatible
+
+# Core LLM Dependencies (Your stable versions)
+llama-cpp-python==0.2.78
+fastapi==0.104.1
+uvicorn==0.24.0
+pydantic==2.4.2
+python-dotenv
+
+# Data Processing (Aligned with RAG)
+numpy==1.24.3
+pandas>=2.0.0,<3.0.0
+
+# FAISS for Enhanced Similarity Search (RAG Compatible)
+faiss-cpu>=1.7.0,<2.0.0
+
+# Performance & Intelligence Features
+torch>=2.0.0,<3.0.0  # For GPU acceleration compatibility
+transformers>=4.30.0,<5.0.0  # For tokenization if needed
+protobuf>=3.20.0,<5.0.0  # Protocol buffer compatibility
+
+# Optional: Advanced Intelligence Features  
+# sentence-transformers>=2.2.0,<3.0.0  # Uncomment if you want to enhance embeddings beyond FAISS
+# langchain>=0.1.0,<0.3.0  # Uncomment if you want LangChain integration
+# accelerate>=0.20.0,<1.0.0  # Uncomment for additional GPU acceleration

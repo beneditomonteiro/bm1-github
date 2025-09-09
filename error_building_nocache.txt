@@ -1,0 +1,546 @@
+Attaching to bm1_gateway
+bm1_gateway  | INFO:main:Redis client initialized successfully
+bm1_gateway  | Traceback (most recent call last):
+bm1_gateway  |   File "/usr/local/bin/uvicorn", line 7, in <module>
+bm1_gateway  |     sys.exit(main())
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1442, in __call__
+bm1_gateway  |     return self.main(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1363, in main
+bm1_gateway  |     rv = self.invoke(ctx)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1226, in invoke
+bm1_gateway  |     return ctx.invoke(self.callback, **ctx.params)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 794, in invoke
+bm1_gateway  |     return callback(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+bm1_gateway  |     run(
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+bm1_gateway  |     server.run()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+bm1_gateway  |     return asyncio.run(self.serve(sockets=sockets))
+bm1_gateway  |   File "/usr/local/lib/python3.10/asyncio/runners.py", line 44, in run
+bm1_gateway  |     return loop.run_until_complete(main)
+bm1_gateway  |   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+bm1_gateway  |     config.load()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+bm1_gateway  |     self.loaded_app = import_from_string(self.app)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+bm1_gateway  |     module = importlib.import_module(module_str)
+bm1_gateway  |   File "/usr/local/lib/python3.10/importlib/__init__.py", line 126, in import_module
+bm1_gateway  |     return _bootstrap._gcd_import(name[level:], package, level)
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+bm1_gateway  |   File "/app/main.py", line 155, in <module>
+bm1_gateway  |     user_context: UserContext = Depends(get_current_user)
+bm1_gateway  | NameError: name 'get_current_user' is not defined
+bm1_gateway exited with code 1
+bm1_gateway  | INFO:main:Redis client initialized successfully
+bm1_gateway  | Traceback (most recent call last):
+bm1_gateway  |   File "/usr/local/bin/uvicorn", line 7, in <module>
+bm1_gateway  |     sys.exit(main())
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1442, in __call__
+bm1_gateway  |     return self.main(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1363, in main
+bm1_gateway  |     rv = self.invoke(ctx)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1226, in invoke
+bm1_gateway  |     return ctx.invoke(self.callback, **ctx.params)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 794, in invoke
+bm1_gateway  |     return callback(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+bm1_gateway  |     run(
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+bm1_gateway  |     server.run()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+bm1_gateway  |     return asyncio.run(self.serve(sockets=sockets))
+bm1_gateway  |   File "/usr/local/lib/python3.10/asyncio/runners.py", line 44, in run
+bm1_gateway  |     return loop.run_until_complete(main)
+bm1_gateway  |   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+bm1_gateway  |     config.load()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+bm1_gateway  |     self.loaded_app = import_from_string(self.app)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+bm1_gateway  |     module = importlib.import_module(module_str)
+bm1_gateway  |   File "/usr/local/lib/python3.10/importlib/__init__.py", line 126, in import_module
+bm1_gateway  |     return _bootstrap._gcd_import(name[level:], package, level)
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+bm1_gateway  |   File "/app/main.py", line 155, in <module>
+bm1_gateway  |     user_context: UserContext = Depends(get_current_user)
+bm1_gateway  | NameError: name 'get_current_user' is not defined
+bm1_gateway exited with code 1
+bm1_gateway  | INFO:main:Redis client initialized successfully
+bm1_gateway  | Traceback (most recent call last):
+bm1_gateway  |   File "/usr/local/bin/uvicorn", line 7, in <module>
+bm1_gateway  |     sys.exit(main())
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1442, in __call__
+bm1_gateway  |     return self.main(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1363, in main
+bm1_gateway  |     rv = self.invoke(ctx)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1226, in invoke
+bm1_gateway  |     return ctx.invoke(self.callback, **ctx.params)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 794, in invoke
+bm1_gateway  |     return callback(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+bm1_gateway  |     run(
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+bm1_gateway  |     server.run()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+bm1_gateway  |     return asyncio.run(self.serve(sockets=sockets))
+bm1_gateway  |   File "/usr/local/lib/python3.10/asyncio/runners.py", line 44, in run
+bm1_gateway  |     return loop.run_until_complete(main)
+bm1_gateway  |   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+bm1_gateway  |     config.load()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+bm1_gateway  |     self.loaded_app = import_from_string(self.app)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+bm1_gateway  |     module = importlib.import_module(module_str)
+bm1_gateway  |   File "/usr/local/lib/python3.10/importlib/__init__.py", line 126, in import_module
+bm1_gateway  |     return _bootstrap._gcd_import(name[level:], package, level)
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+bm1_gateway  |   File "/app/main.py", line 155, in <module>
+bm1_gateway  |     user_context: UserContext = Depends(get_current_user)
+bm1_gateway  | NameError: name 'get_current_user' is not defined
+bm1_gateway exited with code 1
+bm1_gateway  | INFO:main:Redis client initialized successfully
+bm1_gateway  | Traceback (most recent call last):
+bm1_gateway  |   File "/usr/local/bin/uvicorn", line 7, in <module>
+bm1_gateway  |     sys.exit(main())
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1442, in __call__
+bm1_gateway  |     return self.main(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1363, in main
+bm1_gateway  |     rv = self.invoke(ctx)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1226, in invoke
+bm1_gateway  |     return ctx.invoke(self.callback, **ctx.params)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 794, in invoke
+bm1_gateway  |     return callback(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+bm1_gateway  |     run(
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+bm1_gateway  |     server.run()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+bm1_gateway  |     return asyncio.run(self.serve(sockets=sockets))
+bm1_gateway  |   File "/usr/local/lib/python3.10/asyncio/runners.py", line 44, in run
+bm1_gateway  |     return loop.run_until_complete(main)
+bm1_gateway  |   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+bm1_gateway  |     config.load()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+bm1_gateway  |     self.loaded_app = import_from_string(self.app)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+bm1_gateway  |     module = importlib.import_module(module_str)
+bm1_gateway  |   File "/usr/local/lib/python3.10/importlib/__init__.py", line 126, in import_module
+bm1_gateway  |     return _bootstrap._gcd_import(name[level:], package, level)
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+bm1_gateway  |   File "/app/main.py", line 155, in <module>
+bm1_gateway  |     user_context: UserContext = Depends(get_current_user)
+bm1_gateway  | NameError: name 'get_current_user' is not defined
+bm1_gateway exited with code 1
+bm1_gateway  | INFO:main:Redis client initialized successfully
+bm1_gateway  | Traceback (most recent call last):
+bm1_gateway  |   File "/usr/local/bin/uvicorn", line 7, in <module>
+bm1_gateway  |     sys.exit(main())
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1442, in __call__
+bm1_gateway  |     return self.main(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1363, in main
+bm1_gateway  |     rv = self.invoke(ctx)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1226, in invoke
+bm1_gateway  |     return ctx.invoke(self.callback, **ctx.params)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 794, in invoke
+bm1_gateway  |     return callback(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+bm1_gateway  |     run(
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+bm1_gateway  |     server.run()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+bm1_gateway  |     return asyncio.run(self.serve(sockets=sockets))
+bm1_gateway  |   File "/usr/local/lib/python3.10/asyncio/runners.py", line 44, in run
+bm1_gateway  |     return loop.run_until_complete(main)
+bm1_gateway  |   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+bm1_gateway  |     config.load()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+bm1_gateway  |     self.loaded_app = import_from_string(self.app)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+bm1_gateway  |     module = importlib.import_module(module_str)
+bm1_gateway  |   File "/usr/local/lib/python3.10/importlib/__init__.py", line 126, in import_module
+bm1_gateway  |     return _bootstrap._gcd_import(name[level:], package, level)
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+bm1_gateway  |   File "/app/main.py", line 155, in <module>
+bm1_gateway  |     user_context: UserContext = Depends(get_current_user)
+bm1_gateway  | NameError: name 'get_current_user' is not defined
+bm1_gateway exited with code 1
+bm1_gateway  | INFO:main:Redis client initialized successfully
+bm1_gateway  | Traceback (most recent call last):
+bm1_gateway  |   File "/usr/local/bin/uvicorn", line 7, in <module>
+bm1_gateway  |     sys.exit(main())
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1442, in __call__
+bm1_gateway  |     return self.main(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1363, in main
+bm1_gateway  |     rv = self.invoke(ctx)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1226, in invoke
+bm1_gateway  |     return ctx.invoke(self.callback, **ctx.params)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 794, in invoke
+bm1_gateway  |     return callback(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+bm1_gateway  |     run(
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+bm1_gateway  |     server.run()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+bm1_gateway  |     return asyncio.run(self.serve(sockets=sockets))
+bm1_gateway  |   File "/usr/local/lib/python3.10/asyncio/runners.py", line 44, in run
+bm1_gateway  |     return loop.run_until_complete(main)
+bm1_gateway  |   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+bm1_gateway  |     config.load()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+bm1_gateway  |     self.loaded_app = import_from_string(self.app)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+bm1_gateway  |     module = importlib.import_module(module_str)
+bm1_gateway  |   File "/usr/local/lib/python3.10/importlib/__init__.py", line 126, in import_module
+bm1_gateway  |     return _bootstrap._gcd_import(name[level:], package, level)
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+bm1_gateway  |   File "/app/main.py", line 155, in <module>
+bm1_gateway  |     user_context: UserContext = Depends(get_current_user)
+bm1_gateway  | NameError: name 'get_current_user' is not defined
+bm1_gateway exited with code 1
+bm1_gateway  | INFO:main:Redis client initialized successfully
+bm1_gateway  | Traceback (most recent call last):
+bm1_gateway  |   File "/usr/local/bin/uvicorn", line 7, in <module>
+bm1_gateway  |     sys.exit(main())
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1442, in __call__
+bm1_gateway  |     return self.main(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1363, in main
+bm1_gateway  |     rv = self.invoke(ctx)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1226, in invoke
+bm1_gateway  |     return ctx.invoke(self.callback, **ctx.params)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 794, in invoke
+bm1_gateway  |     return callback(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+bm1_gateway  |     run(
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+bm1_gateway  |     server.run()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+bm1_gateway  |     return asyncio.run(self.serve(sockets=sockets))
+bm1_gateway  |   File "/usr/local/lib/python3.10/asyncio/runners.py", line 44, in run
+bm1_gateway  |     return loop.run_until_complete(main)
+bm1_gateway  |   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+bm1_gateway  |     config.load()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+bm1_gateway  |     self.loaded_app = import_from_string(self.app)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+bm1_gateway  |     module = importlib.import_module(module_str)
+bm1_gateway  |   File "/usr/local/lib/python3.10/importlib/__init__.py", line 126, in import_module
+bm1_gateway  |     return _bootstrap._gcd_import(name[level:], package, level)
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+bm1_gateway  |   File "/app/main.py", line 155, in <module>
+bm1_gateway  |     user_context: UserContext = Depends(get_current_user)
+bm1_gateway  | NameError: name 'get_current_user' is not defined
+bm1_gateway exited with code 1
+bm1_gateway  | INFO:main:Redis client initialized successfully
+bm1_gateway  | Traceback (most recent call last):
+bm1_gateway  |   File "/usr/local/bin/uvicorn", line 7, in <module>
+bm1_gateway  |     sys.exit(main())
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1442, in __call__
+bm1_gateway  |     return self.main(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1363, in main
+bm1_gateway  |     rv = self.invoke(ctx)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1226, in invoke
+bm1_gateway  |     return ctx.invoke(self.callback, **ctx.params)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 794, in invoke
+bm1_gateway  |     return callback(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+bm1_gateway  |     run(
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+bm1_gateway  |     server.run()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+bm1_gateway  |     return asyncio.run(self.serve(sockets=sockets))
+bm1_gateway  |   File "/usr/local/lib/python3.10/asyncio/runners.py", line 44, in run
+bm1_gateway  |     return loop.run_until_complete(main)
+bm1_gateway  |   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+bm1_gateway  |     config.load()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+bm1_gateway  |     self.loaded_app = import_from_string(self.app)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+bm1_gateway  |     module = importlib.import_module(module_str)
+bm1_gateway  |   File "/usr/local/lib/python3.10/importlib/__init__.py", line 126, in import_module
+bm1_gateway  |     return _bootstrap._gcd_import(name[level:], package, level)
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+bm1_gateway  |   File "/app/main.py", line 155, in <module>
+bm1_gateway  |     user_context: UserContext = Depends(get_current_user)
+bm1_gateway  | NameError: name 'get_current_user' is not defined
+bm1_gateway exited with code 1
+bm1_gateway  | INFO:main:Redis client initialized successfully
+bm1_gateway  | Traceback (most recent call last):
+bm1_gateway  |   File "/usr/local/bin/uvicorn", line 7, in <module>
+bm1_gateway  |     sys.exit(main())
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1442, in __call__
+bm1_gateway  |     return self.main(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1363, in main
+bm1_gateway  |     rv = self.invoke(ctx)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1226, in invoke
+bm1_gateway  |     return ctx.invoke(self.callback, **ctx.params)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 794, in invoke
+bm1_gateway  |     return callback(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+bm1_gateway  |     run(
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+bm1_gateway  |     server.run()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+bm1_gateway  |     return asyncio.run(self.serve(sockets=sockets))
+bm1_gateway  |   File "/usr/local/lib/python3.10/asyncio/runners.py", line 44, in run
+bm1_gateway  |     return loop.run_until_complete(main)
+bm1_gateway  |   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+bm1_gateway  |     config.load()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+bm1_gateway  |     self.loaded_app = import_from_string(self.app)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+bm1_gateway  |     module = importlib.import_module(module_str)
+bm1_gateway  |   File "/usr/local/lib/python3.10/importlib/__init__.py", line 126, in import_module
+bm1_gateway  |     return _bootstrap._gcd_import(name[level:], package, level)
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+bm1_gateway  |   File "/app/main.py", line 155, in <module>
+bm1_gateway  |     user_context: UserContext = Depends(get_current_user)
+bm1_gateway  | NameError: name 'get_current_user' is not defined
+bm1_gateway exited with code 1
+bm1_gateway  | INFO:main:Redis client initialized successfully
+bm1_gateway  | Traceback (most recent call last):
+bm1_gateway  |   File "/usr/local/bin/uvicorn", line 7, in <module>
+bm1_gateway  |     sys.exit(main())
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1442, in __call__
+bm1_gateway  |     return self.main(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1363, in main
+bm1_gateway  |     rv = self.invoke(ctx)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1226, in invoke
+bm1_gateway  |     return ctx.invoke(self.callback, **ctx.params)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 794, in invoke
+bm1_gateway  |     return callback(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+bm1_gateway  |     run(
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+bm1_gateway  |     server.run()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+bm1_gateway  |     return asyncio.run(self.serve(sockets=sockets))
+bm1_gateway  |   File "/usr/local/lib/python3.10/asyncio/runners.py", line 44, in run
+bm1_gateway  |     return loop.run_until_complete(main)
+bm1_gateway  |   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+bm1_gateway  |     config.load()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+bm1_gateway  |     self.loaded_app = import_from_string(self.app)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+bm1_gateway  |     module = importlib.import_module(module_str)
+bm1_gateway  |   File "/usr/local/lib/python3.10/importlib/__init__.py", line 126, in import_module
+bm1_gateway  |     return _bootstrap._gcd_import(name[level:], package, level)
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+bm1_gateway  |   File "/app/main.py", line 155, in <module>
+bm1_gateway  |     user_context: UserContext = Depends(get_current_user)
+bm1_gateway  | NameError: name 'get_current_user' is not defined
+bm1_gateway exited with code 1
+bm1_gateway  | INFO:main:Redis client initialized successfully
+bm1_gateway  | Traceback (most recent call last):
+bm1_gateway  |   File "/usr/local/bin/uvicorn", line 7, in <module>
+bm1_gateway  |     sys.exit(main())
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1442, in __call__
+bm1_gateway  |     return self.main(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1363, in main
+bm1_gateway  |     rv = self.invoke(ctx)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1226, in invoke
+bm1_gateway  |     return ctx.invoke(self.callback, **ctx.params)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 794, in invoke
+bm1_gateway  |     return callback(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+bm1_gateway  |     run(
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+bm1_gateway  |     server.run()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+bm1_gateway  |     return asyncio.run(self.serve(sockets=sockets))
+bm1_gateway  |   File "/usr/local/lib/python3.10/asyncio/runners.py", line 44, in run
+bm1_gateway  |     return loop.run_until_complete(main)
+bm1_gateway  |   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+bm1_gateway  |     config.load()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+bm1_gateway  |     self.loaded_app = import_from_string(self.app)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+bm1_gateway  |     module = importlib.import_module(module_str)
+bm1_gateway  |   File "/usr/local/lib/python3.10/importlib/__init__.py", line 126, in import_module
+bm1_gateway  |     return _bootstrap._gcd_import(name[level:], package, level)
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+bm1_gateway  |   File "/app/main.py", line 155, in <module>
+bm1_gateway  |     user_context: UserContext = Depends(get_current_user)
+bm1_gateway  | NameError: name 'get_current_user' is not defined
+bm1_gateway exited with code 1
+bm1_gateway  | INFO:main:Redis client initialized successfully
+bm1_gateway  | Traceback (most recent call last):
+bm1_gateway  |   File "/usr/local/bin/uvicorn", line 7, in <module>
+bm1_gateway  |     sys.exit(main())
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1442, in __call__
+bm1_gateway  |     return self.main(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1363, in main
+bm1_gateway  |     rv = self.invoke(ctx)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1226, in invoke
+bm1_gateway  |     return ctx.invoke(self.callback, **ctx.params)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 794, in invoke
+bm1_gateway  |     return callback(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+bm1_gateway  |     run(
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+bm1_gateway  |     server.run()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+bm1_gateway  |     return asyncio.run(self.serve(sockets=sockets))
+bm1_gateway  |   File "/usr/local/lib/python3.10/asyncio/runners.py", line 44, in run
+bm1_gateway  |     return loop.run_until_complete(main)
+bm1_gateway  |   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+bm1_gateway  |     config.load()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+bm1_gateway  |     self.loaded_app = import_from_string(self.app)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+bm1_gateway  |     module = importlib.import_module(module_str)
+bm1_gateway  |   File "/usr/local/lib/python3.10/importlib/__init__.py", line 126, in import_module
+bm1_gateway  |     return _bootstrap._gcd_import(name[level:], package, level)
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+bm1_gateway  |   File "/app/main.py", line 155, in <module>
+bm1_gateway  |     user_context: UserContext = Depends(get_current_user)
+bm1_gateway  | NameError: name 'get_current_user' is not defined
+bm1_gateway exited with code 1
+bm1_gateway  | INFO:main:Redis client initialized successfully
+bm1_gateway  | Traceback (most recent call last):
+bm1_gateway  |   File "/usr/local/bin/uvicorn", line 7, in <module>
+bm1_gateway  |     sys.exit(main())
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1442, in __call__
+bm1_gateway  |     return self.main(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1363, in main
+bm1_gateway  |     rv = self.invoke(ctx)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1226, in invoke
+bm1_gateway  |     return ctx.invoke(self.callback, **ctx.params)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 794, in invoke
+bm1_gateway  |     return callback(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+bm1_gateway  |     run(
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+bm1_gateway  |     server.run()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+bm1_gateway  |     return asyncio.run(self.serve(sockets=sockets))
+bm1_gateway  |   File "/usr/local/lib/python3.10/asyncio/runners.py", line 44, in run
+bm1_gateway  |     return loop.run_until_complete(main)
+bm1_gateway  |   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+bm1_gateway  |     config.load()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+bm1_gateway  |     self.loaded_app = import_from_string(self.app)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+bm1_gateway  |     module = importlib.import_module(module_str)
+bm1_gateway  |   File "/usr/local/lib/python3.10/importlib/__init__.py", line 126, in import_module
+bm1_gateway  |     return _bootstrap._gcd_import(name[level:], package, level)
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+bm1_gateway  |   File "/app/main.py", line 155, in <module>
+bm1_gateway  |     user_context: UserContext = Depends(get_current_user)
+bm1_gateway  | NameError: name 'get_current_user' is not defined
+bm1_gateway exited with code 1
+bm1_gateway  | INFO:main:Redis client initialized successfully
+bm1_gateway  | Traceback (most recent call last):
+bm1_gateway  |   File "/usr/local/bin/uvicorn", line 7, in <module>
+bm1_gateway  |     sys.exit(main())
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1442, in __call__
+bm1_gateway  |     return self.main(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1363, in main
+bm1_gateway  |     rv = self.invoke(ctx)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1226, in invoke
+bm1_gateway  |     return ctx.invoke(self.callback, **ctx.params)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 794, in invoke
+bm1_gateway  |     return callback(*args, **kwargs)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+bm1_gateway  |     run(
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+bm1_gateway  |     server.run()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+bm1_gateway  |     return asyncio.run(self.serve(sockets=sockets))
+bm1_gateway  |   File "/usr/local/lib/python3.10/asyncio/runners.py", line 44, in run
+bm1_gateway  |     return loop.run_until_complete(main)
+bm1_gateway  |   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+bm1_gateway  |     config.load()
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+bm1_gateway  |     self.loaded_app = import_from_string(self.app)
+bm1_gateway  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+bm1_gateway  |     module = importlib.import_module(module_str)
+bm1_gateway  |   File "/usr/local/lib/python3.10/importlib/__init__.py", line 126, in import_module
+bm1_gateway  |     return _bootstrap._gcd_import(name[level:], package, level)
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+bm1_gateway  |   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+bm1_gateway  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+bm1_gateway  |   File "/app/main.py", line 155, in <module>
+bm1_gateway  |     user_context: UserContext = Depends(get_current_user)
+bm1_gateway  | NameError: name 'get_current_user' is not defined

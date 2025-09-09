@@ -1,0 +1,70 @@
+BM1 AI CodeCopilot - Complete Diagnostic Summary
+================================================
+Generated: Thu Aug 21 13:00:44 WEST 2025
+Issue: Second LibreChat message fails after first succeeds
+Testing: Complete BM1 AI CodeCopilot system connection paths
+
+QUICK STATUS CHECK:
+==================
+Docker Services Status:
+NAMES              STATUS
+bm1_nginx          Up 2 hours
+bm1_user_manager   Up 2 hours (healthy)
+bm1_librechat      Up 2 hours
+bm1_gateway        Up 2 hours (healthy)
+bm1_code-server    Up 2 hours (healthy)
+bm1_feedback       Up 2 hours (healthy)
+bm1_odoo           Up 2 hours (healthy)
+bm1_cloudbeaver    Up 2 hours (healthy)
+bm1_cloudcmd       Up 2 hours (healthy)
+bm1_mongo          Up 2 hours
+bm1_redis          Up 2 hours (healthy)
+bm1_meilisearch    Up 2 hours
+bm1_llm            Up 2 hours (healthy)
+bm1_terminal       Up 2 hours
+bm1_postgres       Up 2 hours (healthy)
+bm1_auditor        Up 2 hours (healthy)
+bm1_rag            Up 2 hours (healthy)
+
+Recent Error Patterns:
+=====================
+LLM Service Errors:
+
+LibreChat Errors:
+2025-08-21T10:44:47.583Z debug: [logoutUser] Failed to destroy session. Cannot read properties of undefined (reading 'destroy')
+  stack: "TypeError: Cannot read properties of undefined (reading 'destroy')\n    at logoutUser (/app/api/serve... [truncated]",
+2025-08-21T11:14:23.407Z error: Title error: Title generation timeout
+2025-08-21T11:14:23.414Z error: [api/server/controllers/agents/client.js #titleConvo] Error Aborted
+2025-08-21T11:14:23.437Z error: [api/server/controllers/agents/client.js #sendCompletion] Operation aborted Aborted
+
+DETAILED REPORTS:
+=================
+📄 BM1 AI CC System Connection: 
+📄 GPU/Memory Diagnostic: diagnostic_reports/gpu_memory_diagnostic_20250821_130038.log
+
+COMMON ISSUE PATTERNS & FIXES:
+===============================
+1. GPU Memory Exhaustion:
+   - Symptom: First message works, second fails/times out
+   - Fix: docker-compose restart llm
+   
+2. Title Generation Timeout:  
+   - Symptom: LibreChat "Title generation timeout" in logs
+   - Fix: Set titleConvo: false in librechat.yaml
+   
+3. Context Size Overflow:
+   - Symptom: Token/context limit errors in LLM logs  
+   - Fix: Reduce conversation history or increase context size
+   
+4. Network Connectivity:
+   - Symptom: Connection refused errors
+   - Fix: Check Docker network and service health
+
+NEXT STEPS:
+===========
+1. Review detailed reports above
+2. Identify specific error patterns
+3. Apply recommended fixes
+4. Re-run diagnostics to verify fix
+5. Contact support with report files if issues persist
+

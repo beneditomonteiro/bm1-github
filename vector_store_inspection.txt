@@ -1,0 +1,2 @@
+Files: ['embeddings.npz', 'id_to_index.json', 'scenario_indexes.json', 'module_index.json', 'bkp', 'index.faiss', 'metadata.json', 'quality_index.json', 'priority_index.json', 'index.pkl']
+index.pkl: <class 'list'>, length: 25534

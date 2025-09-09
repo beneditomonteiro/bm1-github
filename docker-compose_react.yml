@@ -1,0 +1,554 @@
+services:
+  odoo:
+    build:
+      context: ./odoo
+      dockerfile: Dockerfile.odoo
+    container_name: bm1_odoo
+    entrypoint: ["/usr/local/bin/entrypoint.sh"]  # Explicit entrypoint
+    command: ["odoo"]                             # Explicit command
+    env_file: .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8018:8069"
+    volumes:
+      - odoo_data:/var/lib/odoo
+      - ./odoo/config:/etc/odoo
+      - ./odoo/addons:/mnt/extra-addons
+      - shared_workspace:/workspace      # User´s level
+      - ./odoo/logs:/var/log/odoo      
+    networks:
+      - bm1_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8069/web/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      # 🕐 DELAY HEALTH CHECKS - Wait for module installation to complete
+      start_period: 450s  # Wait 7 minutes before starting health checks
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: bm1_postgres
+    env_file: .env
+    environment:
+      - PGDATA=/var/lib/postgresql/data/pgdata  # Add this line
+      # 🎯 ADD BM1 AI CODECOPILOT PERFORMANCE OPTIMIZATIONS
+      - POSTGRES_SHARED_PRELOAD_LIBRARIES=${POSTGRES_SHARED_PRELOAD_LIBRARIES}
+      - POSTGRES_MAX_CONNECTIONS=${POSTGRES_MAX_CONNECTIONS}
+      - POSTGRES_WORK_MEM=${POSTGRES_WORK_MEM}
+      - POSTGRES_LOG_STATEMENT=${POSTGRES_LOG_STATEMENT}
+      - POSTGRES_LOG_MIN_DURATION_STATEMENT=${POSTGRES_LOG_MIN_DURATION_STATEMENT}
+      - POSTGRES_SHARED_BUFFERS=${POSTGRES_SHARED_BUFFERS}
+      - POSTGRES_MAINTENANCE_WORK_MEM=${POSTGRES_MAINTENANCE_WORK_MEM}
+      - POSTGRES_TCP_KEEPALIVES_IDLE=${POSTGRES_TCP_KEEPALIVES_IDLE}
+      - POSTGRES_TCP_KEEPALIVES_INTERVAL=${POSTGRES_TCP_KEEPALIVES_INTERVAL}
+      - POSTGRES_TCP_KEEPALIVES_COUNT=${POSTGRES_TCP_KEEPALIVES_COUNT}
+      
+    volumes:
+      - postgres_db:/var/lib/postgresql/data/pgdata
+      - ./database/01-init.sql:/docker-entrypoint-initdb.d/01-init.sql
+      # 🎯 ADD BM1 AI SPECIFIC DATABASE INITIALIZATION
+      - ./database/02-init-bm1-ai.sql:/docker-entrypoint-initdb.d/02-init-bm1-ai.sql
+      # 🎯 ADD BM1 AI SPECIFIC FEEDBACK DATABASE INITIALIZATION
+      - ./database/03-init-feedback.sql:/docker-entrypoint-initdb.d/03-init-feedback.sql
+      # 🎯 ADD SHARED WORKSPACE ACCESS FOR UNIFIED INTEGRATION
+      - shared_workspace:/workspace/_system/db_exports
+    ports:
+      - "127.0.0.1:5437:5432"
+    networks:
+      - bm1_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-odoo}"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  llm:
+    build:
+      context: ./services/llm
+      dockerfile: Dockerfile.llm
+    container_name: bm1_llm
+    working_dir: /app
+    command: uvicorn main:app --host 0.0.0.0 --port 8001 --timeout-keep-alive 300
+    environment:
+      MODEL_PATH: /app/models/DeepSeek-Coder-V2-Lite-Instruct-Q4_K_M.gguf
+      LLAMA_THREADS: ${LLAMA_THREADS:-8}
+      # EXISTING: Keep current brain data path (UNCHANGED)
+      DATA_PATH: /app/brain_data
+      # NEW: Add deduplication intelligence path
+      DEDUP_DATA_PATH: /app/dedup_data              # ← ADD THIS LINE
+      PYTHONUNBUFFERED: 1
+    volumes:
+      # ONLY the model is mounted as a volume now
+      - ./data/brain_intelligence:/app/brain_data:ro     # ← Brain only
+      # NEW: Deduplication intelligence
+      - ./data/deduplication_intelligence:/app/dedup_data:ro  # ← ADD THIS LINE
+      # EXISTING: Models (keep unchanged)
+      - ./models:/app/models:ro
+    ports:
+      - "127.0.0.1:${LLM_PORT:-8005}:8001"
+    networks:
+      - bm1_network
+    restart: unless-stopped
+    mem_limit: ${MEMORY_LIMIT_LLM:-12g}
+    cpus: '${CPU_LIMIT_LLM:-6.0}'
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8001/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  rag:
+    build:
+      context: ./services/rag
+      dockerfile: Dockerfile.rag
+    container_name: bm1_rag
+    environment:
+      DATA_PATH: /app/data
+      PYTHONUNBUFFERED: 1
+    volumes:
+      - ./data/documentation_knowledge:/app/docs_data:ro # ← Docs only
+      - ./services/rag:/app
+    ports:
+      - "127.0.0.1:8002:8002"
+    networks:
+      - bm1_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8002/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  auditor:
+    build:
+      context: ./services/auditor
+      dockerfile: Dockerfile.auditor
+    container_name: bm1_auditor
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      PYTHONUNBUFFERED: 1
+    volumes:
+      - ./services/auditor:/app
+    ports:
+      - "127.0.0.1:8003:8003"
+    networks:
+      - bm1_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8003/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  gateway:
+    build:
+      context: ./services/gateway
+      dockerfile: Dockerfile.gateway 
+    container_name: bm1_gateway
+    environment:
+      LLM_SERVICE_URL: http://llm:8001
+      RAG_SERVICE_URL: http://rag:8002
+      AUDITOR_SERVICE_URL: http://auditor:8003
+      FEEDBACK_SERVICE_URL: http://feedback:8004
+      CLOUDCMD_SERVICE_URL: http://cloudcmd:8000  # Add this line
+      # 🎯 CRITICAL MISSING - ADD THIS LINE
+      ODOO_SERVICE_URL: http://odoo:8069
+      PYTHONUNBUFFERED: 1
+      COMPOSE_PROJECT_NAME: bm1  # Fixed: removed the dash (-)
+      # 🎯 REDIS INTEGRATION - NEW ADDITIONS
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+      SESSION_STORE: redis
+      UNIFIED_SESSIONS_ENABLED: "true"
+      BM1_SESSION_CORRELATION: "enabled"
+      # 🎯 USER MANAGEMENT ENHANCEMENT - NEW ADDITIONS
+      USER_STORAGE_ENABLED: "true"
+      USER_REGISTRATION_ENABLED: "true"
+      COMPONENT_VISIBILITY_CONTROL: "true"
+      FULL_ACCESS_ARCHITECTURE: "true"
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      llm:
+        condition: service_healthy
+      rag:
+        condition: service_healthy
+      auditor:
+        condition: service_healthy
+      feedback:
+        condition: service_healthy
+      # 🎯 REDIS DEPENDENCY - NEW ADDITION
+      redis:
+        condition: service_healthy
+      # 🎯 ADD THIS DEPENDENCY
+      odoo:
+        condition: service_healthy  
+    volumes:
+      - ./services/gateway:/app
+      - /var/run/docker.sock:/var/run/docker.sock:rw  # Add :rw for read-write
+      # 🎯 USER DATA STORAGE - NEW ADDITION
+      - user_data:/app/user_data
+    user: root  # Add this line to run as root  
+    networks:
+      - bm1_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 3 curl -sf http://localhost:8000/health || exit 1"]
+      interval: 45s
+      timeout: 15s
+      retries: 5
+      start_period: 500s
+
+  feedback:
+    build:
+      context: ./services/feedback
+      dockerfile: Dockerfile.feedback    # use the renamed Dockerfile
+    container_name: bm1_feedback
+    env_file:
+      - ./services/feedback/.env
+    environment:
+      PYTHONUNBUFFERED: "1"          # disable Python output buffering
+      FEEDBACK_DATA_PATH: "/app/data" # mounted data path (optional fallback)
+      # ✅ ADD: Essential database connection variables
+      DB_HOST: postgres
+      DB_PORT: 5432  # Internal port, not external 5437
+      DB_NAME: bm1_feedback
+      DB_USER: feedback_user
+      DB_PASSWORD: securepass
+    volumes:
+      - ./services/feedback:/app          # application code
+      - feedback_data:/app/data           # persistent volume mount
+    ports:
+      - "127.0.0.1:8004:8004"
+    networks:
+      - bm1_network
+    # ✅ Should be: Health check condition
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8004/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5   
+      start_period: 60s  # ✅ ADD: Wait 60s before starting health checks
+
+  librechat:
+    build:
+      context: .
+      dockerfile: ./services/librechat/Dockerfile.librechat
+    container_name: bm1_librechat
+    init: true
+    stop_grace_period: 30s
+    ports:
+      - "127.0.0.1:3001:3000"
+    depends_on:
+      - mongo
+      - gateway
+      - meilisearch
+      # 🎯 ADD REDIS DEPENDENCY
+      - redis
+    environment:
+      - ALLOW_REGISTRATION=true # <-- ADD THIS LINE FOR USER-MANAGER SERVICES
+      - HOST=0.0.0.0
+      - PORT=3000
+      - MONGO_URI=mongodb://mongo:27017/librechat
+      - MEILI_HOST=http://meilisearch:7700
+      - MEILI_MASTER_KEY=991394
+      - ENDPOINTS=custom
+      - DEBUG_LOGGING=true
+      - WEBSOCKET_ENABLED=true
+      - WEBSOCKET_TIMEOUT=30000
+      - KEEP_ALIVE_TIMEOUT=65000
+      - HEADERS_TIMEOUT=66000
+      - RAG_API_URL=http://rag:8002
+      # 🎯 BM1 AI CODECOPILOT UNIFIED INTEGRATION - ADD THESE
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - UNIFIED_SESSIONS_ENABLED=true
+      - BM1_SESSION_CORRELATION=enabled
+      - SHARED_WORKSPACE_ENABLED=true
+      # 🎯 AUTO ADMIN USER CREATION
+      - AUTO_CREATE_ADMIN=true
+      - ADMIN_NAME=${ADMIN_NAME}
+      - ADMIN_EMAIL=${ADMIN_EMAIL}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      # 🔧 ADD THESE SESSION CONFIGURATION VARIABLES:
+      - SESSION_SECRET=bm1_ai_codecopilot_very_long_session_secret_key_for_security_2025
+      - JWT_SECRET=bm1_ai_codecopilot_jwt_secret_key_for_authentication_2025
+      - JWT_REFRESH_SECRET=bm1_ai_codecopilot_refresh_secret_key_2025
+      - SESSION_EXPIRY=86400000
+      - REFRESH_TOKEN_EXPIRY=604800000
+    env_file:
+      - ./services/librechat/.env
+    volumes:
+      - ./services/librechat/images:/app/client/public/images
+      - ./services/librechat/logs:/app/api/logs
+      - ./services/librechat/config/librechat.yaml:/app/librechat.yaml:ro
+      - shared_workspace:/app/shared  # 🎯 ADD THIS LINE
+    networks:
+      - bm1_network
+    restart: unless-stopped
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.15
+    container_name: bm1_meilisearch
+    user: "${UID:-1000}:${GID:-1000}"
+    networks:
+      - bm1_network  # ← Ensure this line exists
+    ports:
+      - "127.0.0.1:7700:7700"
+    environment:
+      - MEILI_MASTER_KEY=991394
+      - MEILI_NO_ANALYTICS=true
+      - MEILI_ENV=development
+    command: meilisearch --master-key 991394
+    volumes:
+      - ./meili_data:/meili_data
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    container_name: bm1_mongo
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - bm1_network
+    restart: unless-stopped
+    command: mongod --noauth
+
+  code-server:
+    build:
+      context: ./code-server
+      dockerfile: Dockerfile.code-server
+      args:
+      - CODER_UID=${CODER_UID:-1000}
+      - CODER_GID=${CODER_GID:-1000}
+    container_name: bm1_code-server
+    environment:
+      - PASSWORD=${CODE_SERVER_PASSWORD:-bm1codecopilot}
+      - SUDO_PASSWORD=${CODE_SERVER_SUDO_PASSWORD:-bm1codecopilot}
+      - DEFAULT_WORKSPACE=/home/coder/project
+      - DOCKER_USER=coder
+    depends_on:
+      - postgres
+      - odoo  
+    ports:
+      - "127.0.0.1:8443:8080"
+    networks:
+      - bm1_network
+    volumes:
+    # 🎯 CHANGE FROM LOCAL DIRECTORY TO SHARED WORKSPACE
+    - shared_workspace:/home/coder/workspace  # UNIFIED WORKSPACE
+    - code_server_config:/home/coder/.config
+    - code_server_data:/home/coder/.local
+    - /var/run/docker.sock:/var/run/docker.sock  # Docker access (optional)
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  cloudbeaver:
+    image: dbeaver/cloudbeaver:latest
+    container_name: bm1_cloudbeaver
+    depends_on:
+      - postgres
+    ports:
+      - "127.0.0.1:8978:8978"
+    environment:
+      - CB_SERVER_URL=http://localhost:8978/db
+      - CB_ROOT_URI=/db/
+      - CB_ADMIN_NAME=${CLOUDBEAVER_ADMIN_NAME:-admin}
+      - CB_ADMIN_PASSWORD=${CLOUDBEAVER_ADMIN_PASSWORD:-991394}
+      - CB_SERVER_NAME=BM1 Database Manager
+      # ADD THESE 4 LINES HERE: TIMEOUT CONTROL
+      - CB_SESSION_EXPIRE_TIME=3600000
+      - CB_MAX_SESSION_IDLE_TIME=1800000  
+      - CB_DATABASE_POOL_MIN=4
+      - CB_DATABASE_POOL_MAX=20
+    volumes:
+      - cloudbeaver_data:/opt/cloudbeaver/workspace
+      - cloudbeaver_config:/opt/cloudbeaver/conf
+    networks:
+      - bm1_network
+    restart: unless-stopped  
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8978/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    
+  ttyd:
+    image: tsl0922/ttyd:alpine
+    container_name: bm1_terminal
+    ports:
+      - "127.0.0.1:7681:7681"
+    volumes:
+      - ./:/workspace
+    working_dir: /workspace
+    command: >
+      sh -c "
+      apk update && apk add --no-cache nano tree curl git htop vim wget bash &&
+      ttyd -W bash
+      "
+      
+    networks:
+      - bm1_network
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    container_name: bm1_nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/ssl:/etc/nginx/ssl
+      - ./frontend/dist:/usr/share/nginx/html
+    depends_on:
+      gateway:
+        condition: service_healthy
+      librechat:
+        condition: service_started # LibreChat has no healthcheck, so we wait for it to start
+      code-server:
+        condition: service_healthy
+      cloudcmd:
+        condition: service_healthy
+      user-manager: # <-- ADD THIS BLOCK
+        condition: service_healthy  
+    networks:
+      - bm1_network
+    restart: unless-stopped
+
+  cloudcmd:
+    image: coderaiser/cloudcmd:latest
+    container_name: bm1_cloudcmd
+    ports:
+      - "127.0.0.1:8010:8000"  # Change port if 8000 is used
+    volumes:
+      # 🎯 CRITICAL CHANGE - Use shared workspace  instead of local directory
+      - shared_workspace:/workspace:rw
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - CLOUDCMD_ROOT=/workspace   # ✅ Keep this - matches shared workspace mount
+      - CLOUDCMD_VIM=true
+      - CLOUDCMD_CONSOLE=true
+      - CLOUDCMD_TERMINAL=true
+      - CLOUDCMD_ONE_FILE_PANEL=false
+    command: ["cloudcmd", "--root", "/workspace", "--vim"]  
+    networks:
+      - bm1_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8000 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: bm1_redis
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD}
+    environment:
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+    volumes:
+      - redis_data:/data
+    ports:
+      - "127.0.0.1:6379:6379"
+    networks:
+      - bm1_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # 🎯 NEW SERVICE: User Management API
+  user-manager:
+    build:
+      context: ./services/user-manager
+      dockerfile: Dockerfile.user-manager
+    env_file: .env
+    container_name: bm1_user_manager
+    environment:
+      - PYTHONUNBUFFERED=1
+      - REDIS_URL=redis://:${REDIS_PASSWORD}@redis:6379
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-odoo}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-postgres}
+      - JWT_SECRET=bm1_ai_codecopilot_jwt_secret_key_for_authentication_2025
+      - BCRYPT_ROUNDS=12
+      - SESSION_EXPIRY=86400
+    ports:
+      - "127.0.0.1:8006:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      librechat:
+        condition: service_started
+    volumes:
+      - user_data:/app/user_data
+      - shared_workspace:/workspace        # ← ADD THIS LINE
+      - ./services/user-manager:/app
+      - /var/run/docker.sock:/var/run/docker.sock # <-- ADD THIS LINE
+    networks:
+      - bm1_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      # 🕐 DELAY HEALTH CHECKS - Wait for startup delay + Odoo readiness
+      start_period: 240s  # Wait 4 minutes before starting health checks      
+      
+  # 🎯 NEW SERVICE: Freontend REACT  
+  bm1-react-frontend:
+    container_name: bm1_react_frontend
+    build:
+      context: ./frontend-react
+      dockerfile: Dockerfile
+    environment:
+      - NODE_ENV=production
+      - VITE_BASE_PATH=/react/                    # ADD THIS
+      - VITE_API_BASE_URL=http://localhost:8006
+      - VITE_GATEWAY_URL=http://localhost:8000
+      - VITE_LIBRECHAT_URL=http://localhost:3001
+    depends_on:
+      - user-manager
+      - gateway
+      - nginx
+    restart: unless-stopped
+    networks:
+      - bm1_network
+    
+
+networks:
+  bm1_network:
+    driver: bridge
+
+volumes:
+  postgres_db:
+  odoo_data:
+  code_server_data:
+  code_server_config:
+  cloudbeaver_data:
+  cloudbeaver_config:
+  feedback_data:
+  mongo_data:
+  redis_data:
+  shared_workspace:
+  user_data:  # 🎯 NEW VOLUME: User data storage
+

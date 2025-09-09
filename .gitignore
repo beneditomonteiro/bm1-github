@@ -1,0 +1,35 @@
+<<<<<<< HEAD
+vector_store_data_dump.txt
+models/
+data/
+odoo/addons
+*.log
+*.tmp
+meili_data/
+*.mdb
+=======
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+>>>>>>> 2f03a6f05f3cf72cef7036dcdad24141c8051728

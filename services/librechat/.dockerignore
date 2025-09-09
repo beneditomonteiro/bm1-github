@@ -1,0 +1,69 @@
+**/.circleci
+**/.editorconfig
+**/.dockerignore
+**/.git
+**/.DS_Store
+**/.vscode
+**/node_modules
+
+# Specific patterns to ignore
+data-node
+meili_data*
+docs
+
+# Ignore all hidden files
+.*
+# Version control
+.git
+.gitignore
+
+# Development files
+.vscode
+.idea
+*.swp
+*.swo
+.DS_Store
+
+# Documentation
+docs/
+README.md
+
+# Data and volumes
+meili_data/
+mongo_data/
+postgres_db/
+odoo_data/
+code_server_data/
+cloudbeaver_data/
+feedback_data/
+
+# Logs
+*.log
+logs/
+
+# Node modules (if any)
+node_modules/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# ✅ Ensure service directories are included
+!services/
+!models/
+!data/
+
+# ✅ CRITICAL: Explicit exceptions for required installation scripts
+!odoo/scripts/
+!odoo/scripts/*.py
+!odoo/scripts/*.sh
+!odoo/scripts/install_basic_modules.py
+!odoo/scripts/install_modules_users.py
+!odoo/scripts/install_enterprise_modules_users.py
+!odoo/scripts/entrypoint.sh
+
+# Add this line to the end of .dockerignore
+echo "!services/librechat/entrypoint.sh" >> .dockerignore

@@ -1,0 +1,4 @@
+List length: 25534
+First item type: <class 'list'>
+First item sample: [{'type': 'constraint', 'model': None, 'constraint_name': '_constraint_percentage', 'constraint_type': 'python', 'constraint_fields': ['percentage', 'action'], 'module': 'account', 'description': '', 
+Second item type: <class 'dict'>

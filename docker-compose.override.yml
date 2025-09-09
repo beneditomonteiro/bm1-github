@@ -1,0 +1,14 @@
+services:
+  librechat:
+    build:
+      context: .
+      target: node
+      args:
+        UID: ${UID}
+        GID: ${GID}
+    volumes:
+      - type: bind
+        source: ./services/librechat/config/librechat.yaml
+        target: /app/librechat/librechat.yaml
+      - ./services/librechat/logs:/app/api/logs
+    user: "${UID}:${GID}"

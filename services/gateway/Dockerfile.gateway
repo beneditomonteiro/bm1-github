@@ -1,0 +1,49 @@
+# BM1 AI CodeCopilot Gateway Service - Production Dockerfile
+# FILE: services/gateway/Dockerfile.gateway
+# PURPOSE: Gateway service with user context propagation and Docker integration
+
+FROM python:3.10-slim
+
+# Install necessary system dependencies for Docker integration and health checks
+RUN apt-get update && apt-get install -y \
+    curl \
+    wget \
+    git \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set working directory
+WORKDIR /app
+
+# Copy requirements file first for better Docker layer caching
+COPY requirements.txt .
+
+# Install Python dependencies with verbose output to catch errors
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir -v -r requirements.txt
+
+# Verify critical dependencies are installed
+RUN python -c "import docker; print('✅ Docker module installed successfully')" && \
+    python -c "import fastapi; print('✅ FastAPI module installed successfully')" && \
+    python -c "import httpx; print('✅ HTTPX module installed successfully')"
+
+# Copy application code
+COPY . .
+
+# Create non-root user for security (aligns with your docker-compose user: root requirement)
+# Note: docker-compose.yml specifies user: root for Docker socket access
+RUN groupadd -r bm1gateway && useradd -r -g bm1gateway bm1gateway || true
+
+# Create necessary directories
+RUN mkdir -p /app/logs /app/user_data \
+    && chmod 755 /app/logs /app/user_data
+
+# Expose the port
+EXPOSE 8000
+
+# Add health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+    CMD curl -f http://localhost:8000/health || exit 1
+
+# Start the gateway service
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--timeout-keep-alive", "300"]

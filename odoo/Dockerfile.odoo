@@ -1,0 +1,29 @@
+# File: ./odoo/Dockerfile.odoo
+# BM1 AI CodeCopilot - Fixed Dockerfile with unified /workspace path
+
+FROM odoo:18.0-20250807
+
+# Install additional dependencies
+USER root
+RUN apt-get update && apt-get install -y \
+    postgresql-client \
+    curl \
+    python3-pip \
+    && rm -rf /var/lib/apt/lists/*
+
+# Ensure psycopg2 is available for database operations
+RUN pip3 install psycopg2-binary --break-system-packages
+
+# Copy scripts and set executable permissions
+COPY --chown=odoo:odoo scripts/ /usr/local/bin/
+RUN find /usr/local/bin -type f \( -name "*.py" -o -name "*.sh" \) -exec chmod +x {} +
+
+# ✅ FIX: Create mount points AND set correct ownership for ALL volumes
+RUN mkdir -p /var/lib/odoo/filestore /workspace && chown -R odoo:odoo /var/lib/odoo /workspace
+
+# Switch back to the odoo user
+USER odoo
+
+# Use custom entrypoint
+ENTRYPOINT ["/usr/local/bin/simple_entrypoint.sh"]
+CMD ["odoo"]

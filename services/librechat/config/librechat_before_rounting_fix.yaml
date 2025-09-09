@@ -1,0 +1,39 @@
+# FILE: services/librechat/config/librechat.yaml
+# PURPOSE: LibreChat configuration for true streaming with agents support
+# DESCRIPTION: Now that LLM service has true streaming, enable it properly
+
+version: 1.2.8
+cache: true
+
+endpoints:
+  custom:
+    - name: "BM1 DeepSeek Coder Assistant"
+      apiKey: "not-required"
+      baseURL: "http://nginx/api/llm/v1"
+      
+      models:
+        default: ["bm1-assistant"]
+        fetch: true
+      
+      # ✅ NOW ENABLE: True streaming since LLM service supports it
+      stream: true
+      
+      # Enable title generation since streaming works now
+      titleConvo: true
+      titleModel: "bm1-assistant"
+      
+      # Other settings
+      summarize: false
+      forcePrompt: false
+      
+      # Display
+      modelDisplayLabel: "BM1 DeepSeek Coder V2"
+      iconURL: "/images/bm1-logo.png"
+      
+      # Extended timeout for streaming
+      requestTimeout: 600000
+      
+      # Headers
+      headers:
+        "Content-Type": "application/json"
+        "Accept": "application/json"

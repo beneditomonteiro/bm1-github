@@ -1,0 +1,331 @@
+/home/bmonteiro/bm1-deployment/
+├── backups
+├── bm1-deployment_directories.txt
+├── bm1-processing
+│   └── scripts
+│       ├── 60_json_component_dataset4_vectors.py
+│       ├── 70_json_component_dataset5_duplication_engine.py
+│       ├── 80_json_component_dataset6_self_auditor.py
+│       └── requirements.txt
+├── build-validation-script.sh
+├── build.log
+├── code-server
+│   ├── Dockerfile.code-server
+│   ├── out
+│   ├── package.json
+│   └── src
+├── create-bm1-structure.sh
+├── data
+│   ├── assembled_modules
+│   │   ├── bm1_ultimate_sample
+│   │   │   ├── __manifest__.py
+│   │   │   ├── models
+│   │   │   ├── security
+│   │   │   └── views
+│   │   └── bm1_ultimate_sample.zip
+│   ├── brain_intelligence
+│   │   ├── adversarial_bad_examples.jsonl
+│   │   ├── bkp
+│   │   │   ├── faiss_index.bin
+│   │   │   └── faiss_index.bin:Zone.Identifier
+│   │   ├── components.pkl
+│   │   ├── embeddings.npz
+│   │   ├── faiss_index.bin
+│   │   ├── id_to_index.json
+│   │   ├── metadata.json
+│   │   ├── module_index.json
+│   │   ├── priority_index.json
+│   │   ├── quality_index.json
+│   │   └── scenario_indexes.json
+│   ├── deduplication_intelligence
+│   │   ├── convert_duplication_to_faiss.py
+│   │   ├── dedup_conversion_summary.json
+│   │   ├── dedup_id_to_index.json
+│   │   ├── dedup_index.faiss
+│   │   ├── dedup_index.pkl
+│   │   └── duplication_compliance_report.jsonl
+│   └── documentation_knowledge
+│       ├── conversion_summary.json
+│       ├── convert_documentation_to_faiss.py
+│       ├── id_to_index.json
+│       ├── index.faiss
+│       ├── index.pkl
+│       ├── requirements.txt
+│       └── vectors_dataset4.jsonl
+├── database
+│   ├── 01-init.sql
+│   ├── 02-init-bm1-ai.sql
+│   └── 03-init-feedback.sql
+├── docker-compose.override.yml
+├── docker-compose.yml
+├── docker_build.log
+├── docs
+│   └── README.md
+├── error_building_nocache.txt
+├── frontend
+│   └── dist
+│       ├── auth-integration.js
+│       ├── css
+│       ├── index.html
+│       ├── js
+│       │   ├── provisioning-notifications.js
+│       │   └── provisioning-notifications.zip
+│       ├── login-iframe.html
+│       ├── password-recovery.html
+│       ├── register.html
+│       └── zip
+│           ├── Dist_04-08-2025_error.zip
+│           ├── auth-integration.zip
+│           ├── auth-integration_2
+│           ├── auth-integration_2.zip
+│           ├── backup
+│           ├── backup_full
+│           ├── backup_full.zip
+│           ├── components (2).zip
+│           ├── components.zip
+│           ├── dashboard-core.zip
+│           ├── index - Copy.html
+│           ├── index._3.zip
+│           ├── index.zip
+│           ├── index_3.zip
+│           ├── index_4.zip
+│           ├── index_backup.html
+│           ├── index_error.html
+│           ├── index_gemini.zip
+│           ├── index_original.html
+│           └── login-iframe.zip
+├── gateway_health_diagnostic.sh
+├── gateway_requests.log
+├── get-docker.sh
+├── librechat_connection_diagnostic.sh
+├── llm_422_debug.sh
+├── meili_data
+│   ├── data.ms
+│   │   ├── VERSION
+│   │   ├── auth
+│   │   │   ├── data.mdb
+│   │   │   └── lock.mdb
+│   │   ├── indexes
+│   │   │   ├── 07e86b0c-3a2f-4a94-8468-5825a06f4556
+│   │   │   └── 778ba4a7-60c2-4f7c-8bbf-8428f800a8e8
+│   │   ├── tasks
+│   │   │   ├── data.mdb
+│   │   │   └── lock.mdb
+│   │   └── update_files
+│   └── dumps
+├── models
+│   ├── DeepSeek-Coder-V2-Lite-Instruct-Q4_K_M.gguf
+│   └── qwen3-4b-q4_k_m.gguf
+├── monitoring
+│   ├── grafana
+│   │   └── dashboards
+│   └── prometheus.yml
+├── nginx
+│   ├── bkp
+│   ├── nginx.conf
+│   └── ssl
+├── odoo
+│   ├── Dockerfile.odoo
+│   ├── addons
+│   │   ├── enterprise18_0617
+│   │   │   └── addons
+│   │   └── enterprise18_0617.zip
+│   ├── bkp
+│   │   └── Dockerfile - Copy.odoo
+│   ├── config
+│   │   └── odoo.conf
+│   ├── logs
+│   ├── odoo_logs
+│   └── scripts
+│       ├── bkp
+│       ├── entrypoint.sh
+│       ├── install_basic_modules.py
+│       ├── install_enterprise.sh
+│       ├── install_enterprise_modules.py
+│       ├── install_enterprise_modules_users.py
+│       ├── install_modules.py
+│       ├── install_modules_users.py
+│       ├── simple_entrypoint.sh
+│       └── zip
+├── package-lock.json
+├── requirements.txt
+├── scripts
+│   ├── check-health.sh
+│   └── deploy.sh
+├── services
+│   ├── auditor
+│   │   ├── 80_odoo_module_completeness_check.py
+│   │   ├── Dockerfile.auditor
+│   │   ├── __pycache__
+│   │   │   └── audit_service.cpython-310.pyc
+│   │   ├── audit_service.py
+│   │   └── requirements.txt
+│   ├── feedback
+│   │   ├── Dockerfile.feedback
+│   │   ├── __pycache__
+│   │   │   ├── feedback_service.cpython-310.pyc
+│   │   │   └── feedback_service.cpython-311.pyc
+│   │   ├── bkp
+│   │   ├── data
+│   │   ├── feedback_db
+│   │   │   └── feedback.db
+│   │   ├── feedback_service.py
+│   │   ├── requirements.txt
+│   │   └── zip
+│   ├── gateway
+│   │   ├── Dockerfile.gateway
+│   │   ├── __pycache__
+│   │   │   └── main.cpython-310.pyc
+│   │   ├── bkp
+│   │   ├── main.py
+│   │   ├── requirements.txt
+│   │   ├── user_data
+│   │   └── zip
+│   ├── librechat
+│   │   ├── CHANGELOG.md
+│   │   ├── Dockerfile.librechat
+│   │   ├── Dockerfile.multi
+│   │   ├── LICENSE
+│   │   ├── README.md
+│   │   ├── api
+│   │   │   ├── app
+│   │   │   ├── cache
+│   │   │   ├── config
+│   │   │   ├── db
+│   │   │   ├── jest.config.js
+│   │   │   ├── jsconfig.json
+│   │   │   ├── lib
+│   │   │   ├── models
+│   │   │   ├── package.json
+│   │   │   ├── server
+│   │   │   ├── strategies
+│   │   │   ├── test
+│   │   │   ├── typedefs.js
+│   │   │   └── utils
+│   │   ├── backup
+│   │   │   ├── - Copy.dockerignore
+│   │   │   └── Dockerfile - Copy.librechat
+│   │   ├── bun.lockb
+│   │   ├── client
+│   │   │   ├── babel.config.cjs
+│   │   │   ├── check_updates.sh
+│   │   │   ├── index.html
+│   │   │   ├── jest.config.cjs
+│   │   │   ├── nginx.conf
+│   │   │   ├── package.json
+│   │   │   ├── postcss.config.cjs
+│   │   │   ├── public
+│   │   │   ├── scripts
+│   │   │   ├── src
+│   │   │   ├── tailwind.config.cjs
+│   │   │   ├── test
+│   │   │   ├── tsconfig.json
+│   │   │   └── vite.config.ts
+│   │   ├── config
+│   │   │   ├── add-balance.js
+│   │   │   ├── ban-user.js
+│   │   │   ├── connect.js
+│   │   │   ├── create-user.js
+│   │   │   ├── delete-banner.js
+│   │   │   ├── delete-user.js
+│   │   │   ├── deployed-update.js
+│   │   │   ├── helpers.js
+│   │   │   ├── invite-user.js
+│   │   │   ├── librechat.yaml
+│   │   │   ├── list-balances.js
+│   │   │   ├── list-users.js
+│   │   │   ├── packages.js
+│   │   │   ├── prepare.js
+│   │   │   ├── reset-password.js
+│   │   │   ├── reset-terms.js
+│   │   │   ├── set-balance.js
+│   │   │   ├── stop-backend.js
+│   │   │   ├── translations
+│   │   │   ├── update-banner.js
+│   │   │   ├── update.js
+│   │   │   └── user-stats.js
+│   │   ├── deploy-compose.yml
+│   │   ├── docker-compose.override.yml.example
+│   │   ├── docker-compose.yml
+│   │   ├── e2e
+│   │   │   ├── config.local.example.ts
+│   │   │   ├── jestSetup.js
+│   │   │   ├── playwright.config.a11y.ts
+│   │   │   ├── playwright.config.local.ts
+│   │   │   ├── playwright.config.ts
+│   │   │   ├── setup
+│   │   │   ├── specs
+│   │   │   └── types.ts
+│   │   ├── eslint.config.mjs
+│   │   ├── helm
+│   │   │   ├── librechat
+│   │   │   └── librechat-rag-api
+│   │   ├── images
+│   │   │   └── bm1-logo.png
+│   │   ├── librechat.example.yaml
+│   │   ├── logs
+│   │   │   ├── debug-2025-08-14.log
+│   │   │   ├── debug-2025-08-16.log
+│   │   │   ├── debug-2025-08-17.log
+│   │   │   ├── debug-2025-08-18.log.gz
+│   │   │   ├── debug-2025-08-19.log
+│   │   │   ├── debug-2025-08-20.log
+│   │   │   ├── error-2025-08-14.log
+│   │   │   ├── error-2025-08-16.log
+│   │   │   ├── error-2025-08-17.log
+│   │   │   ├── error-2025-08-18.log
+│   │   │   ├── error-2025-08-19.log
+│   │   │   ├── error-2025-08-20.log
+│   │   │   ├── meiliSync-2025-08-14.log
+│   │   │   ├── meiliSync-2025-08-16.log
+│   │   │   ├── meiliSync-2025-08-17.log
+│   │   │   ├── meiliSync-2025-08-18.log
+│   │   │   ├── meiliSync-2025-08-19.log
+│   │   │   └── meiliSync-2025-08-20.log
+│   │   ├── package-lock.json
+│   │   ├── package.json
+│   │   ├── packages
+│   │   │   ├── api
+│   │   │   ├── data-provider
+│   │   │   └── data-schemas
+│   │   ├── rag.yml
+│   │   ├── startup.sh
+│   │   └── utils
+│   │       ├── docker
+│   │       └── update_env.py
+│   ├── llm
+│   │   ├── Dockerfile.llm
+│   │   ├── main.py
+│   │   ├── models
+│   │   ├── requirements.txt
+│   │   └── user_context_integration.py
+│   ├── rag
+│   │   ├── Dockerfile.rag
+│   │   ├── __pycache__
+│   │   │   └── rag_service.cpython-310.pyc
+│   │   ├── data
+│   │   ├── docs_data
+│   │   ├── rag_service.py
+│   │   └── requirements.txt
+│   ├── ttyd
+│   │   └── Dockerfile
+│   └── user-manager
+│       ├── Dockerfile.user-manager
+│       ├── app
+│       │   ├── __init__.py
+│       │   ├── __pycache__
+│       │   ├── bkp
+│       │   ├── librechat_session_manager.py
+│       │   ├── log_processor.py
+│       │   ├── main.py
+│       │   ├── provisioning_users.py
+│       │   ├── sedHyzunj
+│       │   └── zip
+│       ├── requirements.txt
+│       └── user_data
+├── test_llm.py
+├── user_selection_models_enhancements.txt
+├── vector_data_analysis.txt
+├── vector_store_data_dump.txt
+├── vector_store_inspection.txt
+└── verify_and_fix_deployment.sh

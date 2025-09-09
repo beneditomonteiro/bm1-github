@@ -1,0 +1,105 @@
+2025-08-25T08:48:34.361206084Z 🚀 Starting LibreChat BM1 AI CodeCopilot...
+2025-08-25T08:48:34.361258573Z ⏳ Waiting for MongoDB connection...
+2025-08-25T08:48:34.370144924Z ✅ MongoDB is ready!
+2025-08-25T08:48:34.370159751Z ⏳ Waiting for Redis connection...
+2025-08-25T08:48:34.377594413Z ✅ Redis is ready!
+2025-08-25T08:48:34.377613842Z 🔍 Debug: AUTO_CREATE_ADMIN=true
+2025-08-25T08:48:34.377616555Z 🔍 Debug: ADMIN_EMAIL=bm1copilot.ai@gmail.com
+2025-08-25T08:48:34.377618682Z 🎯 Starting LibreChat backend...
+2025-08-25T08:48:34.378088337Z ⏳ Waiting for LibreChat to initialize...
+2025-08-25T08:48:34.740753814Z 
+2025-08-25T08:48:34.740779313Z > LibreChat@v0.7.9-rc1 backend
+2025-08-25T08:48:34.740782080Z > cross-env NODE_ENV=production node api/server/index.js
+2025-08-25T08:48:34.740784345Z 
+2025-08-25T08:48:39.919456988Z 2025-08-25T08:48:39.918Z info: [Optional] Redis not initialized.
+2025-08-25T08:48:42.552684280Z 2025-08-25T08:48:42.552Z info: [Optional] IoRedis not initialized for rate limiters.
+2025-08-25T08:48:42.726604435Z 2025-08-25T08:48:42.726Z info: Connected to MongoDB
+2025-08-25T08:48:42.726905371Z 2025-08-25T08:48:42.726Z info: [indexSync] Starting index synchronization check...
+2025-08-25T08:48:42.868625053Z 2025-08-25T08:48:42.868Z info: Custom config file loaded:
+2025-08-25T08:48:42.868801515Z 2025-08-25T08:48:42.868Z info: {
+2025-08-25T08:48:42.868816535Z   "version": "1.2.8",
+2025-08-25T08:48:42.868819512Z   "cache": true,
+2025-08-25T08:48:42.868821678Z   "endpoints": {
+2025-08-25T08:48:42.868823879Z     "custom": [
+2025-08-25T08:48:42.868825913Z       {
+2025-08-25T08:48:42.868828251Z         "name": "BM1 DeepSeek Coder Assistant",
+2025-08-25T08:48:42.868830603Z         "apiKey": "n... [truncated]
+2025-08-25T08:48:42.870942673Z 2025-08-25T08:48:42.870Z debug: Custom config:
+2025-08-25T08:48:42.870957524Z {
+2025-08-25T08:48:42.870960479Z   version: "1.2.8",
+2025-08-25T08:48:42.870962865Z   cache: true,
+2025-08-25T08:48:42.870964839Z     // 1 custom(s)
+2025-08-25T08:48:42.870967046Z     endpoints.custom: [{"name":"BM1 DeepSeek Coder Assistant","apiKey":"not-required","baseURL":"http://nginx/api/llm/v1","... [truncated]],
+2025-08-25T08:48:42.870969763Z }
+2025-08-25T08:48:42.872199633Z 2025-08-25T08:48:42.871Z debug: Web search serperApiKey: Using environment variable SERPER_API_KEY (not set in environment, user provided value)
+2025-08-25T08:48:42.872524984Z 2025-08-25T08:48:42.872Z debug: Web search searxngInstanceUrl: Using environment variable SEARXNG_INSTANCE_URL (not set in environment, user provided value)
+2025-08-25T08:48:42.872789181Z 2025-08-25T08:48:42.872Z debug: Web search searxngApiKey: Using environment variable SEARXNG_API_KEY (not set in environment, user provided value)
+2025-08-25T08:48:42.873065225Z 2025-08-25T08:48:42.872Z debug: Web search firecrawlApiKey: Using environment variable FIRECRAWL_API_KEY (not set in environment, user provided value)
+2025-08-25T08:48:42.873080195Z 2025-08-25T08:48:42.872Z debug: Web search firecrawlApiUrl: Using environment variable FIRECRAWL_API_URL (not set in environment, user provided value)
+2025-08-25T08:48:42.873408443Z 2025-08-25T08:48:42.873Z debug: Web search jinaApiKey: Using environment variable JINA_API_KEY (not set in environment, user provided value)
+2025-08-25T08:48:42.873422782Z 2025-08-25T08:48:42.873Z debug: Web search cohereApiKey: Using environment variable COHERE_API_KEY (not set in environment, user provided value)
+2025-08-25T08:48:42.899508939Z 2025-08-25T08:48:42.898Z info: RAG API is running and reachable at http://rag:8002.
+2025-08-25T08:48:42.916190951Z 2025-08-25T08:48:42.915Z info: No changes needed for 'USER' role permissions
+2025-08-25T08:48:42.918451667Z 2025-08-25T08:48:42.918Z info: No changes needed for 'ADMIN' role permissions
+2025-08-25T08:48:42.918810587Z 2025-08-25T08:48:42.918Z info: Turnstile is DISABLED (no siteKey provided).
+2025-08-25T08:48:42.929702805Z 2025-08-25T08:48:42.929Z info: Server listening on all interfaces at port 3000. Use http://localhost:3000 to access it
+2025-08-25T08:48:42.987645652Z 2025-08-25T08:48:42.986Z debug: [MEILI_SYNC:meili-index-sync] Creating initial flow state
+2025-08-25T08:48:43.009009578Z 2025-08-25T08:48:43.008Z info: [indexSync] Messages are fully synced: 4/4
+2025-08-25T08:48:43.015853705Z 2025-08-25T08:48:43.015Z info: [indexSync] Conversations are fully synced: 3/3
+2025-08-25T08:48:43.016311766Z 2025-08-25T08:48:43.016Z debug: [indexSync] No sync was needed
+2025-08-25T08:48:44.925659195Z 🔄 Creating admin user with module-alias support...
+2025-08-25T08:48:46.598152847Z 2025-08-25T08:48:46.597Z info: [Optional] Redis not initialized.
+2025-08-25T08:48:46.777000254Z ℹ️ Admin user already exists
+2025-08-25T08:48:46.777880166Z 2025-08-25T08:48:46.777Z debug: [indexSync] Clearing sync timeouts before exiting...
+2025-08-25T08:48:46.854000097Z ✅ Admin user setup completed!
+2025-08-25T09:00:57.352465237Z 2025-08-25T09:00:57.352Z debug: [BaseClient] Loading history:
+2025-08-25T09:00:57.352489037Z {
+2025-08-25T09:00:57.352490496Z   conversationId: "ca97cc1e-119a-43cf-a5ae-4cd29a75e7e8",
+2025-08-25T09:00:57.352491793Z   parentMessageId: "00000000-0000-0000-0000-000000000000",
+2025-08-25T09:00:57.352493005Z }
+2025-08-25T09:00:57.475039701Z 2025-08-25T09:00:57.473Z debug: [BaseClient] Context Count (1/2)
+2025-08-25T09:00:57.475068586Z {
+2025-08-25T09:00:57.475072187Z   remainingContextTokens: 3671.4,
+2025-08-25T09:00:57.475074839Z   maxContextTokens: 3686.4,
+2025-08-25T09:00:57.475077372Z }
+2025-08-25T09:00:57.475096021Z 2025-08-25T09:00:57.474Z debug: [BaseClient] Context Count (2/2)
+2025-08-25T09:00:57.475099054Z {
+2025-08-25T09:00:57.475101691Z   remainingContextTokens: 3671.4,
+2025-08-25T09:00:57.475104102Z   maxContextTokens: 3686.4,
+2025-08-25T09:00:57.475106489Z }
+2025-08-25T09:00:57.475498105Z 2025-08-25T09:00:57.475Z debug: [BaseClient] tokenCountMap:
+2025-08-25T09:00:57.475541978Z {
+2025-08-25T09:00:57.475543865Z   80f0f24c-4770-491e-b4bf-5305a0da9a63: 12,
+2025-08-25T09:00:57.475550003Z }
+2025-08-25T09:00:57.475707838Z 2025-08-25T09:00:57.475Z debug: [BaseClient]
+2025-08-25T09:00:57.475710910Z {
+2025-08-25T09:00:57.475712256Z   promptTokens: 15,
+2025-08-25T09:00:57.475713571Z   remainingContextTokens: 3671.4,
+2025-08-25T09:00:57.475714798Z   payloadSize: 1,
+2025-08-25T09:00:57.475716088Z   maxContextTokens: 3686.4,
+2025-08-25T09:00:57.475717371Z }
+2025-08-25T09:00:57.476768492Z 2025-08-25T09:00:57.476Z debug: [BaseClient] tokenCountMap
+2025-08-25T09:00:57.476773975Z {
+2025-08-25T09:00:57.476775246Z   80f0f24c-4770-491e-b4bf-5305a0da9a63: 12,
+2025-08-25T09:00:57.476776517Z }
+2025-08-25T09:00:57.476777688Z 2025-08-25T09:00:57.476Z debug: [BaseClient] userMessage
+2025-08-25T09:00:57.476778919Z {
+2025-08-25T09:00:57.476780050Z   messageId: "80f0f24c-4770-491e-b4bf-5305a0da9a63",
+2025-08-25T09:00:57.476786612Z   parentMessageId: "00000000-0000-0000-0000-000000000000",
+2025-08-25T09:00:57.476788550Z   conversationId: "ca97cc1e-119a-43cf-a5ae-4cd29a75e7e8",
+2025-08-25T09:00:57.476789900Z   sender: "User",
+2025-08-25T09:00:57.476791276Z   text: "hello, do you know odoo?",
+2025-08-25T09:00:57.476794571Z   isCreatedByUser: true,
+2025-08-25T09:00:57.476795856Z   tokenCount: 12,
+2025-08-25T09:00:57.476797115Z }
+2025-08-25T09:00:57.545836948Z 2025-08-25T09:00:57.545Z debug: [saveConvo] api/app/clients/BaseClient.js - saveMessageToDatabase #saveConvo
+2025-08-25T09:03:16.744954963Z 2025-08-25T09:03:16.744Z debug: [saveConvo] api/app/clients/BaseClient.js - saveMessageToDatabase #saveConvo
+2025-08-25T09:03:16.761383422Z 2025-08-25T09:03:16.761Z debug: [AgentController] Request closed
+2025-08-25T09:04:03.027314298Z 2025-08-25T09:04:03.026Z error: Title error: Title generation timeout
+2025-08-25T09:04:03.031324386Z 2025-08-25T09:04:03.031Z debug: [saveConvo] api/server/services/Endpoints/agents/title.js
+2025-08-25T09:04:03.032913299Z 2025-08-25T09:04:03.032Z error: [api/server/controllers/agents/client.js #titleConvo] Error Aborted
+2025-08-25T09:04:03.056371561Z 2025-08-25T09:04:03.056Z debug: [AgentController] Title generation started
+2025-08-25T09:04:03.056639977Z 2025-08-25T09:04:03.056Z debug: [AgentController] Title generation completed
+2025-08-25T09:04:03.056976816Z 2025-08-25T09:04:03.056Z debug: [AgentController] Performing cleanup
+2025-08-25T09:04:03.057245745Z 2025-08-25T09:04:03.057Z debug: [AgentController] Cleaning up abort controller
+2025-08-25T09:04:03.058374845Z 2025-08-25T09:04:03.058Z debug: [AgentController] Cleanup completed
